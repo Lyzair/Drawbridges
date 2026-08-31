@@ -43,10 +43,13 @@ public class Drawbridge : Building
         // If overlayGraphic is not yet initialized, load it
         if (overlayGraphic == null)
         {
-            var basePath = def.graphicData.texPath.Replace("_ground", "");
-            var overlayPath = $"{basePath}_overlay";
-            overlayGraphic = GraphicDatabase.Get<Graphic_Multi>(overlayPath, Graphic.Shader,
-                def.graphicData.drawSize, DrawColor, DrawColorTwo);
+            if (def.graphicData?.texPath != null)
+            {
+                var basePath = def.graphicData.texPath.Replace("_ground", "");
+                var overlayPath = $"{basePath}_overlay";
+                overlayGraphic = GraphicDatabase.Get<Graphic_Multi>(overlayPath, Graphic.Shader,
+                    def.graphicData.drawSize, DrawColor, DrawColorTwo);
+            }
         }
 
         // Draw the cached overlay graphic
