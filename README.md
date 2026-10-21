@@ -33,4 +33,4 @@ If there are any artists that want to contribute medieval sprites, they are welc
 
  
 
-[![Image](https://img.shields.io/github/v/release/emipa606/Drawbridges?label=latest%20version&style=plastic&color=9f1111&labelColor=black)](https://steamcommunity.com/sharedfiles/filedetails/changelog/3565815124) | tags: pathing
+[![Image](https://img.shields.io/github/v/release/emipa606/Drawbridges?label=latest%20version&style=plastic&color=9f1111&labelColor=black)](https://steamcommunity.com/sharedfiles/filedetails/changelog/3565815124) | 1.6, Mod, 1.5

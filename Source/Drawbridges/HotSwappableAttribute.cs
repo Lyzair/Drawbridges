@@ -3,6 +3,4 @@
 namespace Drawbridges;
 
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Struct)]
-public class HotSwappableAttribute : Attribute
-{
-}
+public class HotSwappableAttribute : Attribute;

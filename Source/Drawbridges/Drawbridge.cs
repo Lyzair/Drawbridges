@@ -81,7 +81,6 @@ public class Drawbridge : Building
 
     private void RecoverTerrain()
     {
-        //Log.Message($"{oldTerrains} - {oldTerrains.Select(x => $"{x.Key} - {x.Value}").ToStringSafeEnumerable()}");
         if (!oldTerrains.Any())
         {
             return;

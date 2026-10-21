@@ -1,32 +1,72 @@
-# GitHub Copilot Instruction File for Drawbridges (Continued) Mod
+# GitHub Copilot Instructions for Drawbridges Mod (Continued)
 
 ## Mod Overview and Purpose
-The "Drawbridges (Continued)" mod for RimWorld adds functional drawbridges in various sizes into the game. These drawbridges enhance gameplay by allowing different types of vehicles and pawns to interact with the bridges based on their state. The primary purpose of the mod is to offer a dynamic infrastructure solution for managing traffic and resources in player colonies.
+
+The "Drawbridges (Continued)" mod for RimWorld introduces new drawbridge structures in various sizes to enhance the functionality and flexibility of player base designs. The primary purpose of this mod is to allow players to create versatile pathing solutions for both sea vehicles and ground vehicles, as well as for pawns, by dynamically adjusting bridge states between raised and lowered.
 
 ## Key Features and Systems
-- **Drawbridge Functionality**: The mod introduces drawbridges that can be raised or lowered, affecting the pathing of vehicles and pawns. While raised, the bridges allow sea vehicles to pass through, and when lowered, they enable ground vehicles and pawns to cross.
-- **Size Variations**: The bridges come in three distinct sizes (2x6, 3x6, and 5x6) to accommodate different logistical needs in the game.
-- **Integration with Pipelines and Power**: Drawbridges are capable of carrying pipelines and power, needing underground versions for optimal integration.
-- **Resource and Power Management**: Further developments aim to introduce realistic resource and power costs associated with constructing and maintaining these bridges.
+
+- **Drawbridge Varieties**: The mod includes drawbridges in three distinct sizes: 2x6, 3x6, and 5x6. This variety ensures compatibility with a range of base designs and environments.
+
+- **Dynamic Pathing**: 
+  - When a drawbridge is raised, it allows sea vehicles to pass beneath it.
+  - When lowered, it enables ground vehicles and pawns to traverse over it.
+
+- **Utility Integration**: Drawbridges can carry pipelines and power lines, providing additional utility infrastructure capabilities.
+
+- **Future Developments**: Plans to refine resource costs and power use, with opportunities for community contributions, particularly in expanding medieval-themed art assets.
 
 ## Coding Patterns and Conventions
-- **Class Definition**: Each class within the mod is prefixed with access modifiers like `public` and extensive use of proper naming conventions to ensure clarity.
-- **Method Structure**: Methods are organized with a strong emphasis on single responsibility, making the codebase easier to maintain and extend.
-- **XML Documentation**: Use of XML documentation for classes and methods is encouraged to enhance code readability and API documentation.
+
+- **C# Structure**: 
+  - The mod is implemented using two primary C# files.
+  - Key operations, such as drawbridge spawning and setup, are encapsulated within the `Drawbridge` class, leveraging object-oriented practices for mod functionality.
+
+- **Class Members**:
+  - `Destroy`: Handles destruction of drawbridge elements.
+  - `DrawAt`: Manages the visual representation of the drawbridge.
+  - `ExposeData`: Facilitates data exposure for serialization.
+  - `GetGizmos`: Returns available actions for the player interface.
+  - `RecoverTerrain`: Restores terrain upon drawbridge removal.
+  - `SpawnBridge`: Logic related to bridge spawning processes.
+  - `SpawnSetup`: Initial setup for a drawbridge after spawning.
 
 ## XML Integration
-- Drawbridge configurations, including sizes and resource/power costs, are likely defined in XML files. The XML structure should reflect logical grouping and contain sufficient tags for Copilot to understand data dependencies and structures.
-- Utilize XML patching methods to apply changes without altering the base game files, ensuring compatibility with other mods.
+
+- **XML Files**: 
+  - Definitions for the buildings and structures have been outlined in XML files, ensuring easy integration with RimWorld's def infrastructure.
+  - Includes `Buildings_Structure.xml` for both def and translation template needs.
 
 ## Harmony Patching
-- **Patch Methods**: Implement Harmony to modify or extend the original game methods without directly altering them. This approach helps in maintaining mod compatibility across game updates.
-- **Patch Placement**: Strategic placement of prefix, postfix, and transpiler methods to ensure minimal intrusion while ensuring intended behavior of drawbridges.
+
+- **Harmony**: The mod utilizes the Harmony library (brrainz.harmony) to ensure seamless modification of game mechanics without directly altering the base game code. This allows for robust compatibility with other mods and easy updates.
 
 ## Suggestions for Copilot
-- Implement suggestions related to optimal data structure usage within C# for handling bridge state and interaction logic.
-- Provide code snippets or suggestions to refine Harmony patching methods and improve bridge interaction dynamics.
-- Assist with troubleshooting pathfinding issues for both sea and ground vehicles and suggest debugging strategies for fixing compatibility issues with game updates.
-- Facilitate the creation of new features like custom resource and power cost algorithms for the drawbridges.
-- Enhance the XML integration process by generating schema or template structures for new drawbridge types or configurations.
 
-By adhering to these instructions, contributors and Copilot can collaboratively improve and maintain the "Drawbridges (Continued)" mod, ensuring a robust and enjoyable gameplay experience.
+- **Auto-completions for RimWorld API Calls**: Enable Copilot to suggest relevant RimWorld API function calls and modifications based on the methods such as `SpawnSetup` and `ExposeData` used within the mod.
+
+- **Pattern Recognition for Def Management**: Suggest XML patterns for common tasks like defining new structures or adding translation support.
+
+- **Debugging and Error Handling**: Implement suggestions for common debugging tasks, such as checking error logs or validating def structures, to streamline the troubleshooting process.
+
+- **Optimizing Performance**: Provide Copilot suggestions for performance optimizations in C# code, particularly focusing on frequently invoked methods like `DrawAt`.
+
+- **Collaborative Development**: Encourage use of community contributions in areas like artwork by suggesting branch strategies and pull request templates.
+
+By adhering to the outlined patterns and leveraging Copilot's suggestions, development and maintenance of the Drawbridges mod can be efficient and aligned with industry best practices.
+
+## Project Solution Guidelines
+- Relevant mod XML files are included as Solution Items under the solution folder named XML, these can be read and modified from within the solution.
+- Use these in-solution XML files as the primary files for reference and modification.
+- The `.github/copilot-instructions.md` file is included in the solution under the `.github` solution folder, so it should be read/modified from within the solution instead of using paths outside the solution. Update this file once only, as it and the parent-path solution reference point to the same file in this workspace.
+- When making functional changes in this mod, ensure the documented features stay in sync with implementation; use the in-solution `.github` copy as the primary file.
+- In the solution is also a project called Assembly-CSharp, containing a read-only version of the decompiled game source, for reference and debugging purposes.
+- For any new documentation, update this copilot-instructions.md file rather than creating separate documentation files.
+
+
+## Hard rules (must follow)
+- Do NOT run commands that modify the repo (no git commit, git apply, dotnet format) unless explicitly asked.
+- Prefer minimal reads: read only the smallest code region needed (around the suspicious lines).
+- When mentioning SonarQube issues, automatically use the SonarQube MCP service to fetch and address issues instead of making inferred fixes without querying SonarQube first.
+- When mentioning the rimworld log, automatically use the Rimworld MCP service to fetch the log.
+
